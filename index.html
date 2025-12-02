@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>School Lunch Survey Challenge</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- Intro Screen -->
+        <div id="intro-screen">
+            <h1>🥗 School Lunch Survey Challenge</h1>
+            <p class="intro-text">
+                Our school wants to make lunch better—but they need YOUR help!<br>
+                <strong>Step 1:</strong> Design a short survey about school lunch.<br>
+                <strong>Step 2:</strong> Collect responses.<br>
+                <strong>Step 3:</strong> Use the data to suggest one change!
+            </p>
+            <button id="start-btn" class="btn-primary">Start Designing!</button>
+        </div>
+
+        <!-- Design Screen -->
+        <div id="design-screen" class="hidden">
+            <h2>Design Your Lunch Survey</h2>
+            <p>Ask questions that will help improve school meals!</p>
+            
+            <div class="question-section">
+                <label>1. What is your favorite lunch item?</label>
+                <input type="text" id="q1" value="Pizza, Rice, Wraps, Salad..." placeholder="Suggested options (comma separated)" />
+            </div>
+            
+            <div class="question-section">
+                <label>2. How would you rate today's lunch?</label>
+                <div class="rating-options">
+                    <span>😊 Good</span>
+                    <span>😐 Okay</span>
+                    <span>😖 Bad</span>
+                </div>
+            </div>
+            
+            <div class="question-section">
+                <label>3. What food should we ADD to the menu?</label>
+                <input type="text" id="q3" placeholder="e.g., Tacos, Smoothies, Veggie Burgers" />
+            </div>
+            
+            <button id="administer-btn" class="btn-primary">Collect Responses</button>
+        </div>
+
+        <!-- Admin Screen -->
+        <div id="admin-screen" class="hidden">
+            <h2>Lunch Survey – Respondent #<span id="resp-num">1</span>/5</h2>
+            
+            <div class="question">
+                <p>1. What is your favorite lunch item?</p>
+                <select id="fav-select"></select>
+            </div>
+            
+            <div class="question">
+                <p>2. How would you rate today's lunch?</p>
+                <div class="rating-buttons">
+                    <button class="rating" data-value="Good">😊 Good</button>
+                    <button class="rating" data-value="Okay">😐 Okay</button>
+                    <button class="rating" data-value="Bad">😖 Bad</button>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p>3. What food should we ADD to the menu?</p>
+                <input type="text" id="suggestion" placeholder="Type your idea..." />
+            </div>
+            
+            <div class="nav-controls">
+                <button id="submit-resp" class="btn-primary">Submit & Next</button>
+                <button id="finish-early" class="btn-secondary">Finish Early</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden">
+            <h2>📊 Lunch Survey Results</h2>
+            
+            <div class="results-summary">
+                <h3>Top Favorite Foods:</h3>
+                <ul id="fav-list"></ul>
+                
+                <h3>Lunch Ratings:</h3>
+                <p>😊 Good: <span id="good-count">0</span></p>
+                <p>😐 Okay: <span id="okay-count">0</span></p>
+                <p>😖 Bad: <span id="bad-count">0</span></p>
+                
+                <h3>Top Suggestions for New Foods:</h3>
+                <ul id="suggestions-list"></ul>
+            </div>
+            
+            <div class="recommendation">
+                <h3>💡 Your Recommendation:</h3>
+                <p id="auto-rec">Based on the data, we should add <strong>wraps</strong> to the menu!</p>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="download-btn" class="btn-primary">Download Results (CSV)</button>
+                <button id="new-survey" class="btn-secondary">Design New Survey</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="success-sound" src="assets/brass-fanfare-with-timpani-and-winchimes-reverberated-146260.mp3"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
